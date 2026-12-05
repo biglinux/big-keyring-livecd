@@ -13,7 +13,11 @@ for file in pubring.gpg trustdb.gpg; do
         cp -af "$source/$file" "$target/$file"
     else
         say "$source/$file not found" >&2
+        exit 1
     fi
 done
-pacman-key --init >/dev/null 2>&1
+pacman-key --init >/dev/null 2>&1 || {
+    say "pacman-key --init failed" >&2
+    exit 1
+}
 say "pacman keyring ready"
