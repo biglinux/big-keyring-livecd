@@ -26,6 +26,7 @@ system, or `pacman -S` in the live session) as soon as it boots.
 | `/usr/share/pacman/keyrings/trustdb.gpg` | their trust |
 | `/usr/bin/big-keyring-livecd.sh` | copies both into `/etc/pacman.d/gnupg/` and runs `pacman-key --init` |
 | `/usr/lib/systemd/system/big-keyring-livecd.service` | runs that script at boot, after `pacman-init.service` |
+| `/usr/lib/systemd/system-preset/50-big-keyring-livecd.preset` | enables that service: the live session starts with an empty machine-id, so systemd applies the presets on every boot and disables any unit they do not name |
 
 Installing or upgrading the package runs the same script once.
 
